@@ -1,6 +1,6 @@
 # Reproducibility package for the three Schwarzschild-interior papers
 
-Version 1.3.0. Paper I entries retain their v1.1.0 mapping. Use Python 3.11 or
+Version 1.4.0. Paper I entries retain their v1.1.0 mapping. Use Python 3.11 or
 newer with the pinned dependencies in [requirements.txt](../requirements.txt).
 Paper I uses G = c = hbar = 1 and Kasner coordinates with y = 1. Paper II uses
 2M = 1 unless stated otherwise. The adjacent output files retain the v1.1.0
@@ -19,11 +19,12 @@ listed below. The joint validator runs in disposable copies.
 | Section 5.2 and Appendix A, mass regulator: exact massive modes versus massless, infrared layer | `check_kasner_massive_IR.py` (archive v1.0.0) | `kasner_massive_IR_layer.csv`, `kasner_massive_IR_renormalized_layer.csv` | 10 min |
 | Legacy checks from archive v1.0.0 (kept for the record) | `check_kasner_rset_symbolics.py`, `check_kasner_uv_tails.py` (the latter only prints c7, d7; their derivation is in `kasner_adiabatic_symbolics.py`); `kasner_delta_dynamic_pieces.csv`, `kasner_complete_rset_summary_v1_0_0.csv` (values superseded by `kasner_complete_rset_output.txt`: the earlier tail of Delta_dyn omitted the lambda^-11 term) | | |
 
-## paper_II — Particle creation, terminal states and local stress of a scalar field in the Schwarzschild interior
+## paper_II  (Terminal scalar states, Hadamard obstruction and local stress in the Schwarzschild interior)
 
-Equation and table labels follow the Paper II manuscript. All paths in this
-block are relative to `reproducibility/paper_II/`. The five v1.1.0 production
-scripts and their published outputs remain the scalar baseline.
+Equation and table labels in the table below follow the version of the Paper II
+manuscript documented in v1.3.0. All paths in this block are relative to
+`reproducibility/paper_II/`. The five v1.1.0 production scripts and their
+published outputs remain the scalar baseline.
 
 | Manuscript item | Source | Reference output / scope |
 |---|---|---|
@@ -52,6 +53,24 @@ the scaled amplitude uses `rtol=5e-9` and `atol=5e-11`, and both recorded
 norm defects must lie in `[0, 1e-6]`. See the
 [independent audit](paper_II/independent_audit/README.md) and
 [supplementary calculations](paper_II/aop_supplement/README.md).
+
+### Revised NPB version (v1.4.0)
+
+All paths in this block are relative to
+`reproducibility/paper_II/npb_r1_20261218/`, and equation, figure and table
+labels follow the revised NPB article. The scripts are self-contained and use
+the packages of the folder's `requirements.txt`.
+
+| Manuscript item | Source | Reference values / scope |
+|---|---|---|
+| Eq. (6.12), infrared limit of the massless s wave; Figure 2; upper block of Table 1 by a second method | `swave_series.py` (Frobenius series about r = 1 and r = 0 matched at r = 1/2, no ODE integrator) | K\|beta_H\|^2 = 0.318309386194 at K = 1e-6 |
+| Eq. (6.12), independent check | `check_infrared.py` (scaled first-order system, two endpoint and tolerance settings) | agrees with the series to the twelve printed digits for K = 1e-2 to 1e-6 |
+| Eqs. (8.18) to (8.20), two packets with the same spectra; Figure 3 | `two_band.py` (exterior and interior radial problems at three resolutions and a second radial formulation; notes in `two_band_notes.md`) | P_H = 0.7494227722 and C_+(0) = 5.267942576e-4 at t_* = 0 |
+| Same example, independent evaluation | `two_band_series_check.py` (interior series of `swave_series.py`, exterior problem in the tortoise coordinate) | agrees with `two_band.py` to about nine significant digits |
+| Eq. (C.1), phase between the two interior time variables, and its law at large K | `check_jost_phase.py` | delta_1(1e4) = 0.154904, asymptotic law 0.154970 |
+| Figures 1 to 3, one PDF per panel | `figure_setting.py`, `figure_swave.py`, `figure_two_band.py`, with the style of `figstyle.py` | the figure files are not stored |
+
+See the [folder guide](paper_II/npb_r1_20261218/README.md).
 
 ## Notes
 * `num_checks.py` integrates the interior radial equation exactly from the horizon-Jost condition (state variable ln(1-r) near the horizon) and, for K >= 1e3, starts from first-order Liouville-Green data at K eta = 200 (`endpoint_coeffs_LG`), validated against the full integration at K = 1e3.

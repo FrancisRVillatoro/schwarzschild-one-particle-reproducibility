@@ -8,6 +8,27 @@ Numerical and symbolic reproducibility package supporting three related manuscri
 
 The repository contains reproducibility material only: scientific Python code, symbolic checks, compact reference outputs, and documentation. It does not contain manuscript source or PDFs.
 
+## Version 1.4.0 (2026-12-18)
+
+This release adds the [scripts of the revised Paper II](reproducibility/paper_II/npb_r1_20261218/README.md),
+which accompany the revised version of the article submitted to Nuclear Physics B.
+They generate Figures 1 to 3 of the revised article and check its new numerical
+statements, namely the infrared limit of the massless s-wave occupation, evaluated
+by Frobenius series and by an independent integration, an example of two incoming
+packets with the same incident and transmitted spectra and different local stress,
+computed with the exterior scattering problem in two radial formulations and by an
+independent series evaluation, and the phase between the two interior time variables.
+The folder has its own `requirements.txt`, which adds Matplotlib for the figures.
+Generated outputs are not stored, because the scripts regenerate them.
+
+No scientific script, reference output or earlier package changes, and the v1.3.1
+NPB package is preserved byte for byte. In the existing tree only the documentation,
+the citation metadata, the path inventory, the line-ending attributes and the
+checksum manifests are updated.
+
+Cite [v1.4.0](https://github.com/FrancisRVillatoro/schwarzschild-one-particle-reproducibility/releases/tag/v1.4.0)
+and its version-specific Zenodo DOI once assigned.
+
 ## Version 1.3.1 — 2026-11-17
 
 This packaging release adds the [frozen Paper II NPB code package](reproducibility/paper_II/npb_20261117/README.md),
@@ -162,4 +183,4 @@ The code and associated reproducibility files are released under the MIT License
 
 ## Funding
 
-The scalar reproducibility project acknowledges PPRO-B4-2026-004, Universidad de Málaga.
+This work was supported by the Universidad de Málaga through project PRO-B4-2026-011 of its Plan Propio de Investigación, Transferencia y Divulgación Científica.

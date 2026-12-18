@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.0 (2026-12-18)
+
+- Added `reproducibility/paper_II/npb_r1_20261218/` with the scripts of the revised Paper II, namely the Frobenius-series evaluation of the massless s wave from the infrared to the ultraviolet, an independent infrared check by integration of a scaled first-order system, the two-band packet example with the exterior scattering problem in two radial formulations and an independent series evaluation, the phase between the two interior time variables, and the scripts of Figures 1 to 3.
+- Added the new paths to the inventory, set LF line endings for the new folder and regenerated the root and Paper II checksum manifests.
+- Updated the release citation metadata, the Paper II title and entries of the reproducibility manifest, and the funding statement.
+- Preserved all previously published scientific scripts, reference outputs and the v1.3.1 NPB package.
+
 ## v1.3.1 — 2026-11-17
 
 - Added the exact Paper II NPB supplementary code ZIP, its SHA-256 digest, and deposit instructions.
